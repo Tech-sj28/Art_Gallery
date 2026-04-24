@@ -1,0 +1,365 @@
+/* PreviewOrder.css - Professional Order Preview */
+.preview-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 100px 20px 60px;
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.preview-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+.preview-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.preview-header h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff, #f0f0f0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 10px;
+}
+
+.preview-header h2::before {
+  content: '📋';
+  margin-right: 15px;
+  font-size: 2rem;
+}
+
+.preview-header p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+}
+
+/* Main Card */
+.preview-card {
+  background: white;
+  border-radius: 25px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  margin-bottom: 25px;
+}
+
+/* Card Sections */
+.card-section {
+  padding: 25px 30px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.card-section:last-child {
+  border-bottom: none;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #667eea;
+}
+
+.section-title span {
+  font-size: 1.3rem;
+}
+
+/* Artwork Row */
+.artwork-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  background: linear-gradient(135deg, #f8f9fa, #f0f0f0);
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.artwork-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.artwork-price {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #4caf50;
+}
+
+.artwork-price::before {
+  content: '₹';
+  margin-right: 2px;
+}
+
+/* Info Grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.info-icon {
+  font-size: 1.2rem;
+  min-width: 30px;
+}
+
+.info-content {
+  flex: 1;
+}
+
+.info-label {
+  font-size: 0.7rem;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.info-value {
+  font-weight: 600;
+  color: #333;
+  word-break: break-word;
+}
+
+/* Payment Badge */
+.payment-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  border-radius: 50px;
+  color: #2e7d32;
+  font-weight: 600;
+}
+
+/* Charges Table */
+.charges-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.charges-table tr {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.charges-table td {
+  padding: 12px 0;
+}
+
+.charges-table td:first-child {
+  color: #666;
+}
+
+.charges-table td:last-child {
+  text-align: right;
+  font-weight: 600;
+  color: #333;
+}
+
+.charges-table tr:last-child {
+  border-bottom: none;
+}
+
+.total-row {
+  background: linear-gradient(135deg, #f8f9fa, #f0f0f0);
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+.total-row td {
+  padding: 15px 0;
+  font-weight: 800;
+}
+
+.total-row td:first-child {
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.total-row td:last-child {
+  font-size: 1.3rem;
+  color: #4caf50;
+}
+
+/* Confirm Button */
+.confirm-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, #4caf50, #45a049);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.confirm-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+}
+
+.confirm-btn:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.confirm-btn:hover .btn-icon {
+  transform: translateX(5px);
+}
+
+/* Error State */
+.error-card {
+  background: white;
+  border-radius: 25px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.error-icon {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.error-card h3 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.error-card p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.back-btn {
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Background Shapes */
+.bg-shape {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-shape-1 {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  left: -100px;
+  animation: float 20s infinite ease-in-out;
+}
+
+.bg-shape-2 {
+  width: 400px;
+  height: 400px;
+  bottom: -150px;
+  right: -150px;
+  animation: float 15s infinite ease-in-out reverse;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-30px) rotate(10deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .preview-container {
+    padding: 80px 15px 40px;
+  }
+  
+  .preview-header h2 {
+    font-size: 1.8rem;
+  }
+  
+  .card-section {
+    padding: 20px;
+  }
+  
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  
+  .artwork-title {
+    font-size: 1.1rem;
+  }
+  
+  .artwork-price {
+    font-size: 1.2rem;
+  }
+  
+  .total-row td:last-child {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .preview-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .artwork-row {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .confirm-btn {
+    padding: 14px;
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,505 @@
+/* Allbidwinhistory.css - Modern Card Design */
+.auction-history-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 40px 20px;
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Page Header */
+.page-header {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.page-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  animation: slideDown 0.5s ease-out;
+}
+
+.page-header h2::before {
+  content: '🏆';
+  margin-right: 15px;
+  font-size: 2rem;
+}
+
+.page-header p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Stats Summary */
+.stats-summary {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.stat-badge {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 12px 25px;
+  border-radius: 50px;
+  color: white;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.stat-badge span:first-child {
+  font-size: 1.5rem;
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Artwork Card */
+.auction-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInUp 0.6s ease-out;
+  position: relative;
+}
+
+.auction-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Card Header */
+.card-header {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 20px 25px;
+  color: white;
+  position: relative;
+}
+
+.card-header h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-header h3::before {
+  content: '🖼️';
+  font-size: 1.3rem;
+}
+
+.artist-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  opacity: 0.95;
+}
+
+.artist-info::before {
+  content: '🎨';
+}
+
+/* Status Badge on Card */
+.status-badge-card {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  padding: 6px 15px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-active {
+  background: #ff9800;
+  color: white;
+  box-shadow: 0 2px 8px rgba(255, 152, 0, 0.3);
+}
+
+.status-ended {
+  background: #4caf50;
+  color: white;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+/* Card Body */
+.card-body {
+  padding: 25px;
+}
+
+/* Bids Section */
+.bids-section {
+  margin-bottom: 25px;
+}
+
+.bids-section h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bids-section h4::before {
+  content: '💰';
+}
+
+.bids-list {
+  background: #f8f9fa;
+  border-radius: 12px;
+  overflow: hidden;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.bid-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  border-bottom: 1px solid #e0e0e0;
+  transition: all 0.3s ease;
+}
+
+.bid-item:hover {
+  background: #f0f0f0;
+  transform: translateX(5px);
+}
+
+.bid-item:last-child {
+  border-bottom: none;
+}
+
+.bidder-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #555;
+}
+
+.bidder-name::before {
+  content: '👤';
+}
+
+.bid-amount {
+  font-weight: 700;
+  color: #667eea;
+  font-size: 1.1rem;
+}
+
+.bid-amount::before {
+  content: '₹';
+  margin-right: 2px;
+}
+
+.no-bids {
+  text-align: center;
+  padding: 30px;
+  color: #999;
+  background: #f8f9fa;
+  border-radius: 12px;
+}
+
+.no-bids::before {
+  content: '💔';
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+/* Winner Section */
+.winner-section {
+  background: linear-gradient(135deg, #fff9e6, #fff3cd);
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin-top: 20px;
+  border-left: 4px solid #ffc107;
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(255, 193, 7, 0);
+  }
+}
+
+.winner-section p {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #856404;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.winner-section p::before {
+  content: '🏆';
+  font-size: 1.3rem;
+}
+
+.winner-name {
+  color: #d4a000;
+  font-size: 1.1rem;
+}
+
+.winner-amount {
+  color: #4caf50;
+  font-size: 1.2rem;
+}
+
+/* Active Auction Section */
+.active-section {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin-top: 20px;
+  border-left: 4px solid #2196f3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.active-section p {
+  margin: 0;
+  font-weight: 600;
+  color: #1976d2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.active-section p::before {
+  content: '⏳';
+  font-size: 1.2rem;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Card Footer */
+.card-footer {
+  padding: 15px 25px;
+  background: #f8f9fa;
+  border-top: 1px solid #e0e0e0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bid-count {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.bid-count::before {
+  content: '📊';
+}
+
+.view-details {
+  background: none;
+  border: none;
+  color: #667eea;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.3s ease;
+}
+
+.view-details:hover {
+  transform: translateX(5px);
+  color: #764ba2;
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Scrollbar for Bids List */
+.bids-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.bids-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.bids-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 10px;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 20px;
+  max-width: 500px;
+  margin: 50px auto;
+}
+
+.empty-state::before {
+  content: '🔍';
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.empty-state h3 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: #666;
+}
+
+/* Loading State */
+.loading-state {
+  text-align: center;
+  padding: 60px;
+  color: white;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .auction-history-container {
+    padding: 20px 15px;
+  }
+  
+  .page-header h2 {
+    font-size: 1.8rem;
+  }
+  
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .card-header h3 {
+    font-size: 1.2rem;
+  }
+  
+  .card-body {
+    padding: 20px;
+  }
+  
+  .bid-item {
+    padding: 10px 12px;
+  }
+  
+  .bid-amount {
+    font-size: 0.9rem;
+  }
+  
+  .stats-summary {
+    gap: 15px;
+  }
+  
+  .stat-badge {
+    padding: 8px 15px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .card-header h3 {
+    font-size: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .status-badge-card {
+    position: static;
+    display: inline-block;
+    margin-top: 10px;
+  }
+  
+  .winner-section p {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .card-footer {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}

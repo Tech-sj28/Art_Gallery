@@ -1,0 +1,38 @@
+.orders-container {
+    padding: 20px;
+  }
+  
+  .order-card {
+    background: #fff;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  
+  .status {
+    margin-top: 10px;
+    font-weight: bold;
+  }
+  
+  .waiting {
+    color: orange;
+  }
+  
+  .dispatched {
+    color: blue;
+  }
+  
+  .delivered {
+    color: green;
+  }
+  
+  .delivered-btn {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }

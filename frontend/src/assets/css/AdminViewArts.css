@@ -1,0 +1,419 @@
+/* AdminViewArts.css - Enhanced Modern Design */
+.admin-container {
+  padding: 40px 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+}
+
+/* Animated background effect */
+.admin-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="40" r="3" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="80" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+  pointer-events: none;
+}
+
+.admin-container h1 {
+  text-align: center;
+  color: white;
+  margin-bottom: 40px;
+  font-size: 2.8rem;
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-container h1::after {
+  content: '🎨';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+  background: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Table Container */
+.table-wrapper {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow-x: auto;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.artworks-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  margin: 0;
+}
+
+/* Table Header */
+.artworks-table thead tr {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.artworks-table th {
+  padding: 18px 15px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  background: transparent;
+  border: none;
+}
+
+.artworks-table th:first-child {
+  border-top-left-radius: 15px;
+  border-bottom-left-radius: 15px;
+}
+
+.artworks-table th:last-child {
+  border-top-right-radius: 15px;
+  border-bottom-right-radius: 15px;
+}
+
+.artworks-table th::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.artworks-table th:last-child::after {
+  display: none;
+}
+
+/* Table Rows */
+.artworks-table tbody tr {
+  background: white;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+}
+
+.artworks-table tbody tr:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+  background: linear-gradient(135deg, #fff, #f8f9ff);
+}
+
+.artworks-table td {
+  padding: 16px 12px;
+  vertical-align: middle;
+  border: none;
+  color: #555;
+  font-size: 0.9rem;
+  background: transparent;
+}
+
+.artworks-table td:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.artworks-table td:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+/* Image Styling */
+.artworks-table img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.artworks-table img:hover {
+  transform: scale(1.1) rotate(2deg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.status-pending {
+  background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+  color: #ff9800;
+  border-left: 3px solid #ff9800;
+}
+
+.status-approved {
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  color: #4caf50;
+  border-left: 3px solid #4caf50;
+}
+
+.status-rejected {
+  background: linear-gradient(135deg, #ffebee, #ffcdd2);
+  color: #f44336;
+  border-left: 3px solid #f44336;
+}
+
+/* Input Fields */
+.artworks-table input[type="datetime-local"] {
+  padding: 10px 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  background: white;
+  font-family: monospace;
+  cursor: pointer;
+}
+
+.artworks-table input[type="datetime-local"]:hover {
+  border-color: #667eea;
+}
+
+.artworks-table input[type="datetime-local"]:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+  transform: scale(1.02);
+}
+
+/* Action Buttons */
+.btn-approve, .btn-reject {
+  padding: 8px 20px;
+  margin: 0 5px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.8rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-approve {
+  background: linear-gradient(135deg, #4caf50, #45a049);
+  color: white;
+  box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+}
+
+.btn-approve::before {
+  content: '✓';
+  margin-right: 5px;
+}
+
+.btn-approve:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+}
+
+.btn-reject {
+  background: linear-gradient(135deg, #f44336, #da190b);
+  color: white;
+  box-shadow: 0 2px 8px rgba(244, 67, 54, 0.3);
+}
+
+.btn-reject::before {
+  content: '✗';
+  margin-right: 5px;
+}
+
+.btn-reject:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+}
+
+.btn-approve:active, .btn-reject:active {
+  transform: translateY(0);
+}
+
+/* Price Styling */
+.artworks-table td:nth-child(4) {
+  font-weight: 700;
+  color: #667eea;
+  font-size: 1rem;
+}
+
+/* Artist Name Styling */
+.artworks-table td:nth-child(3) {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Category & Medium Badges */
+.category-badge, .medium-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #f0f0f0;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Description Cell */
+.artworks-table td:nth-child(9) {
+  max-width: 200px;
+  white-space: normal;
+  word-wrap: break-word;
+  line-height: 1.4;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .admin-container {
+    padding: 30px 20px;
+  }
+  
+  .artworks-table td {
+    font-size: 0.8rem;
+    padding: 12px 8px;
+  }
+  
+  .artworks-table th {
+    font-size: 0.75rem;
+    padding: 15px 8px;
+  }
+  
+  .artworks-table img {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .btn-approve, .btn-reject {
+    padding: 6px 15px;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .table-wrapper {
+    padding: 15px;
+  }
+  
+  .artworks-table {
+    min-width: 800px;
+  }
+}
+
+/* Custom Scrollbar */
+.table-wrapper::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 10px;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #764ba2, #667eea);
+}
+
+/* Loading Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.loading-row {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Tooltip on hover */
+.artworks-table td[title] {
+  cursor: help;
+  border-bottom: 1px dashed #ccc;
+}
+
+/* Zebra striping for better readability */
+.artworks-table tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+.artworks-table tbody tr:nth-child(even):hover {
+  background: linear-gradient(135deg, #fafafa, #f0f3ff);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+  font-size: 1.1rem;
+}
+
+.empty-state::before {
+  content: '🖼️';
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 15px;
+}
+

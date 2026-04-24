@@ -1,0 +1,590 @@
+/* ArtistSales.css - Modern Sales Dashboard */
+.artist-sales-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 40px 20px;
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Page Header */
+.sales-header {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.sales-header h2 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  animation: slideDown 0.5s ease-out;
+}
+
+.sales-header h2::before {
+  content: '🎨';
+  margin-right: 15px;
+  animation: paintBrush 2s ease-in-out infinite;
+}
+
+@keyframes paintBrush {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(10deg);
+  }
+  75% {
+    transform: rotate(-10deg);
+  }
+}
+
+.sales-header p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Stats Summary */
+.stats-summary {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  padding: 15px 25px;
+  border-radius: 15px;
+  color: white;
+  text-align: center;
+  animation: fadeInUp 0.5s ease-out;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.stat-number.currency::before {
+  content: '₹';
+  font-size: 1.5rem;
+  margin-right: 2px;
+}
+
+/* Cards Grid */
+.sales-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Sales Card */
+.sales-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: fadeInUp 0.6s ease-out;
+  position: relative;
+}
+
+.sales-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Image Container */
+.card-image-container {
+  position: relative;
+  overflow: hidden;
+  height: 250px;
+  background: #f0f0f0;
+}
+
+.sales-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.sales-card:hover .sales-image {
+  transform: scale(1.1);
+}
+
+/* Sold Badge */
+.sold-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: linear-gradient(135deg, #4caf50, #45a049);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  animation: pulse 2s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sold-badge::before {
+  content: '💰';
+  font-size: 1rem;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Price Tag */
+.price-tag {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  color: #ffd700;
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.price-tag::before {
+  content: '🏷️';
+}
+
+/* Card Content */
+.card-content {
+  padding: 20px;
+}
+
+.artwork-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Buyer Info */
+.buyer-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+
+.buyer-info::before {
+  content: '👤';
+  font-size: 1.2rem;
+}
+
+.buyer-details {
+  flex: 1;
+}
+
+.buyer-label {
+  font-size: 0.7rem;
+  color: #1976d2;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.buyer-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1565c0;
+}
+
+/* Price Section */
+.price-section {
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  padding: 15px;
+  border-radius: 12px;
+  margin: 15px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.price-section::before {
+  content: '💎';
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  opacity: 0.3;
+}
+
+.price-label {
+  font-size: 0.75rem;
+  color: #2e7d32;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.price-amount {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #4caf50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.price-amount::before {
+  content: '₹';
+  font-size: 1.2rem;
+}
+
+/* Sale Date */
+.sale-date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e0e0e0;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.sale-date::before {
+  content: '📅';
+}
+
+/* Card Footer */
+.card-footer {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.view-details-btn {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.view-details-btn:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.download-btn {
+  background: none;
+  border: none;
+  color: #667eea;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.download-btn:hover {
+  background: #f0f0f0;
+  transform: scale(1.1);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 20px;
+  max-width: 500px;
+  margin: 50px auto;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.empty-state::before {
+  content: '🖼️';
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.empty-state h3 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  color: #666;
+}
+
+.empty-state button {
+  margin-top: 20px;
+  padding: 10px 25px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.empty-state button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Loading State */
+.loading-state {
+  text-align: center;
+  padding: 60px;
+  color: white;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .artist-sales-container {
+    padding: 20px 15px;
+  }
+  
+  .sales-header h2 {
+    font-size: 2rem;
+  }
+  
+  .sales-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .artwork-title {
+    font-size: 1.1rem;
+  }
+  
+  .price-amount {
+    font-size: 1.4rem;
+  }
+  
+  .stats-summary {
+    gap: 15px;
+  }
+  
+  .stat-card {
+    padding: 10px 20px;
+  }
+  
+  .stat-number {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sales-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .card-image-container {
+    height: 200px;
+  }
+  
+  .card-content {
+    padding: 15px;
+  }
+  
+  .sold-badge {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+  }
+  
+  .price-amount {
+    font-size: 1.2rem;
+  }
+  
+  .card-footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .view-details-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Hover Effects for Cards */
+.sales-card {
+  position: relative;
+}
+
+.sales-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.sales-card:hover::before {
+  left: 100%;
+}
+
+/* Confetti Effect on Hover */
+@keyframes confetti {
+  0% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+  }
+  100% {
+    box-shadow: 0 0 20px 10px rgba(76, 175, 80, 0);
+  }
+}
+
+.sales-card:hover {
+  animation: confetti 0.5s ease-out;
+}
+
+/* Certificate Ribbon */
+.sales-card {
+  position: relative;
+}
+
+.sales-card::after {
+  content: '✅ SOLD ✅';
+  position: absolute;
+  top: 20px;
+  left: -30px;
+  background: linear-gradient(135deg, #4caf50, #45a049);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 5px 40px;
+  transform: rotate(-45deg);
+  transform-origin: center;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.sales-card:hover::after {
+  opacity: 1;
+}
+
+/* Tooltip */
+[data-tooltip] {
+  position: relative;
+  cursor: pointer;
+}
+
+[data-tooltip]:before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  z-index: 20;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+[data-tooltip]:hover:before {
+  opacity: 1;
+  visibility: visible;
+  bottom: 120%;
+}

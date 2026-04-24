@@ -1,0 +1,322 @@
+/* Navbar.css - Modern Navigation Design */
+.navbar {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 1rem 0;
+  z-index: 1030;
+}
+
+/* Transparent navbar (default) */
+.navbar-transparent {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  box-shadow: none;
+}
+
+/* Scrolled navbar */
+.navbar-scrolled {
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  padding: 0.7rem 0;
+}
+
+/* Brand Styling */
+.brand-wrapper {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  position: relative;
+}
+
+.brand-icon {
+  font-size: 1.8rem;
+  margin-right: 8px;
+  animation: rotateIcon 20s linear infinite;
+  display: inline-block;
+}
+
+@keyframes rotateIcon {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.brand-text {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 1px;
+}
+
+.brand-dot {
+  color: #764ba2;
+  font-size: 2rem;
+  line-height: 1;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Nav Links Container */
+.navbar-nav {
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Nav Items */
+.nav-item {
+  position: relative;
+}
+
+/* Nav Links */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.6rem 1.2rem !important;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-weight: 500;
+  font-size: 0.9rem;
+  position: relative;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  color: white !important;
+}
+
+.nav-link.active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white !important;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+/* Active link indicator */
+.nav-link.active::before {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 3px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 3px;
+}
+
+/* Hover underline effect */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.nav-link:hover::after {
+  width: 40px;
+}
+
+/* Logout Button Styling */
+.btn-outline-danger {
+  background: transparent;
+  border: 2px solid #ff4757;
+  color: #ff4757 !important;
+  padding: 0.5rem 1.2rem !important;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-danger:hover {
+  background: linear-gradient(135deg, #ff4757, #ff6b81);
+  border-color: transparent;
+  color: white !important;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
+}
+
+.btn-outline-danger:hover::after {
+  display: none;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #ff4757, #ff6b81);
+  border: none;
+  color: white !important;
+  padding: 0.5rem 1.2rem !important;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+}
+
+/* Mobile Toggle Button */
+.navbar-toggler {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.navbar-toggler:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+}
+
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* Spacer */
+.navbar-spacer {
+  height: 80px;
+}
+
+/* Mobile Menu */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 1rem;
+    border-radius: 15px;
+    margin-top: 1rem;
+    animation: slideDown 0.3s ease-out;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .navbar-nav {
+    gap: 0.5rem;
+  }
+
+  .nav-link {
+    justify-content: center;
+    padding: 0.8rem !important;
+  }
+
+  .nav-link.active::before {
+    display: none;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .btn-outline-danger,
+  .btn-danger {
+    width: 100%;
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Desktop Hover Effects */
+@media (min-width: 992px) {
+  .navbar-nav {
+    gap: 0.3rem;
+  }
+}
+
+/* Scroll Animation */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.navbar-scrolled {
+  animation: slideDown 0.4s ease-out;
+}
+
+/* Active state for current page */
+.nav-link.active {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+  backdrop-filter: blur(5px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .brand-icon {
+    font-size: 1.5rem;
+  }
+
+  .brand-text {
+    font-size: 1.2rem;
+  }
+
+  .brand-dot {
+    font-size: 1.5rem;
+  }
+
+  .navbar-spacer {
+    height: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-icon {
+    font-size: 1.3rem;
+  }
+
+  .brand-text {
+    font-size: 1rem;
+  }
+
+  .nav-link {
+    font-size: 0.85rem;
+    padding: 0.6rem 0.8rem !important;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .navbar-scrolled {
+    background: rgba(0, 0, 0, 0.98);
+  }
+}
+
+/* Smooth transitions for all interactive elements */
+.navbar,
+.nav-link,
+.btn-outline-danger,
+.btn-danger,
+.navbar-toggler {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}

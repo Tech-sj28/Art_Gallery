@@ -1,0 +1,361 @@
+/* OnlinePayment.css - Professional Online Payment Page */
+.online-payment-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 100px 20px 60px;
+  font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.payment-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header */
+.payment-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.payment-header h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fff, #f0f0f0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 10px;
+}
+
+.payment-header h2::before {
+  content: '💳';
+  margin-right: 15px;
+  font-size: 2rem;
+}
+
+.payment-header p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+}
+
+/* Payment Cards Grid */
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-bottom: 25px;
+}
+
+@media (max-width: 768px) {
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cards */
+.payment-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.payment-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #333;
+  padding: 20px 25px;
+  background: linear-gradient(135deg, #f8f9fa, #f0f0f0);
+  border-bottom: 2px solid #667eea;
+}
+
+.card-title span {
+  font-size: 1.3rem;
+}
+
+.card-content {
+  padding: 20px 25px;
+}
+
+/* Artwork Info */
+.artwork-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.artwork-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.total-amount {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #4caf50;
+}
+
+.total-amount::before {
+  content: '₹';
+  margin-right: 2px;
+}
+
+/* Address Info */
+.address-text {
+  color: #555;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Charges Table */
+.charges-list {
+  margin: 0;
+}
+
+.charge-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed #e0e0e0;
+}
+
+.charge-row:last-of-type {
+  border-bottom: none;
+}
+
+.charge-label {
+  color: #666;
+}
+
+.charge-value {
+  font-weight: 600;
+  color: #333;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0 0;
+  margin-top: 8px;
+  border-top: 2px solid #e0e0e0;
+}
+
+.total-label {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #333;
+}
+
+.total-value {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #4caf50;
+}
+
+/* QR Section */
+.qr-section {
+  text-align: center;
+}
+
+.qr-code {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  display: inline-block;
+  margin-bottom: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.qr-code img {
+  width: 180px;
+  height: 180px;
+}
+
+.qr-text {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.payment-methods {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.payment-method-icon {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  background: #f8f9fa;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  color: #555;
+}
+
+/* Pay Button */
+.pay-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, #4caf50, #45a049);
+  color: white;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.pay-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+}
+
+.pay-btn:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.pay-btn:hover .btn-icon {
+  transform: translateX(5px);
+}
+
+/* Error State */
+.error-card {
+  background: white;
+  border-radius: 25px;
+  padding: 40px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.error-icon {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.error-card h3 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.error-card p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+/* Background Shapes */
+.bg-shape {
+  position: fixed;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-shape-1 {
+  width: 300px;
+  height: 300px;
+  top: -100px;
+  left: -100px;
+  animation: float 20s infinite ease-in-out;
+}
+
+.bg-shape-2 {
+  width: 400px;
+  height: 400px;
+  bottom: -150px;
+  right: -150px;
+  animation: float 15s infinite ease-in-out reverse;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-30px) rotate(10deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .online-payment-container {
+    padding: 80px 15px 40px;
+  }
+  
+  .payment-header h2 {
+    font-size: 1.8rem;
+  }
+  
+  .card-title {
+    padding: 15px 20px;
+  }
+  
+  .card-content {
+    padding: 15px 20px;
+  }
+  
+  .total-amount {
+    font-size: 1.2rem;
+  }
+  
+  .qr-code img {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .payment-header h2 {
+    font-size: 1.5rem;
+  }
+  
+  .artwork-info {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .pay-btn {
+    padding: 14px;
+    font-size: 1rem;
+  }
+}
